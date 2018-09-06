@@ -17,20 +17,25 @@ export class LinkedErrors implements Integration {
   /**
    * @inheritDoc
    */
-  public name: string = 'LinkedErrors';
+  public readonly name: string = 'LinkedErrors';
 
   /**
    * @inheritDoc
    */
-  public constructor(
-    private readonly options: {
-      key: string;
-      limit: number;
-    } = {
-      key: DEFAULT_KEY,
-      limit: DEFAULT_LIMIT,
-    },
-  ) {}
+  private readonly key: string;
+
+  /**
+   * @inheritDoc
+   */
+  private readonly limit: number;
+
+  /**
+   * @inheritDoc
+   */
+  public constructor(options: { key?: string; limit?: number } = {}) {
+    this.key = options.key || DEFAULT_KEY;
+    this.limit = options.limit || DEFAULT_LIMIT;
+  }
 
   /**
    * @inheritDoc
@@ -48,7 +53,7 @@ export class LinkedErrors implements Integration {
     if (!event.exception || !event.exception.values || !hint || !(hint.originalException instanceof Error)) {
       return event;
     }
-    const linkedErrors = await this.walkErrorTree(hint.originalException, this.options.key);
+    const linkedErrors = await this.walkErrorTree(hint.originalException, this.key);
     event.exception.values = [...event.exception.values, ...linkedErrors];
     return event;
   }
@@ -61,7 +66,7 @@ export class LinkedErrors implements Integration {
     key: string,
     stack: SentryException[] = [],
   ): Promise<SentryException[]> {
-    if (!(error[key] instanceof Error) || stack.length >= this.options.limit) {
+    if (!(error[key] instanceof Error) || stack.length >= this.limit) {
       return stack;
     }
     const exception = await getExceptionFromError(error[key]);

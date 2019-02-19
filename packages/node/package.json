@@ -23,7 +23,6 @@
     "cookie": "0.3.1",
     "https-proxy-agent": "2.2.1",
     "lru_map": "0.3.3",
-    "lsmod": "1.0.0",
     "stack-trace": "0.0.10",
     "tslib": "^1.9.3"
   },

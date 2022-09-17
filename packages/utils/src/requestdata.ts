@@ -1,3 +1,5 @@
+// TODO: Remove this file once equivalent integration is used everywhere
+
 /* eslint-disable complexity */
 /**
  * The functions here, which enrich an event with request data, are mostly for use in Node, but are safe for use in a

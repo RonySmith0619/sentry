@@ -6,7 +6,7 @@ import { REPLAY_EVENT_NAME } from '../../../src/constants';
 import { prepareReplayEvent } from '../../../src/util/prepareReplayEvent';
 import { getDefaultBrowserClientOptions } from '../../utils/getDefaultBrowserClientOptions';
 
-describe('prepareReplayEvent', () => {
+describe('Unit | util | prepareReplayEvent', () => {
   let hub: Hub;
   let client: Client;
   let scope: Scope;

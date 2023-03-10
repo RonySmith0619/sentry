@@ -5,7 +5,7 @@ import { Scope } from '@sentry/svelte';
 // eslint-disable-next-line import/no-unresolved
 import type { HandleClientError, NavigationEvent } from '@sveltejs/kit';
 
-import { wrapHandleError } from '../../src/client/handleError';
+import { handleErrorWithSentry } from '../../src/client/handleError';
 
 const mockCaptureException = jest.fn();
 let mockScope = new Scope();
@@ -55,8 +55,18 @@ describe('handleError', () => {
     mockScope = new Scope();
   });
 
+  it('works when a handleError func is not provided', async () => {
+    const wrappedHandleError = handleErrorWithSentry();
+    const mockError = new Error('test');
+    const returnVal = await wrappedHandleError({ error: mockError, event: navigationEvent });
+
+    expect(returnVal).not.toBeDefined();
+    expect(mockCaptureException).toHaveBeenCalledTimes(1);
+    expect(mockCaptureException).toHaveBeenCalledWith(mockError, expect.any(Function));
+  });
+
   it('calls captureException', async () => {
-    const wrappedHandleError = wrapHandleError(handleError);
+    const wrappedHandleError = handleErrorWithSentry(handleError);
     const mockError = new Error('test');
     const returnVal = await wrappedHandleError({ error: mockError, event: navigationEvent });
 
@@ -71,7 +81,7 @@ describe('handleError', () => {
       return mockScope;
     });
 
-    const wrappedHandleError = wrapHandleError(handleError);
+    const wrappedHandleError = handleErrorWithSentry(handleError);
     const mockError = new Error('test');
     await wrappedHandleError({ error: mockError, event: navigationEvent });
 

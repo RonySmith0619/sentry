@@ -4,6 +4,7 @@ window.Sentry = Sentry;
 window.Replay = new Sentry.Replay({
   flushMinDelay: 200,
   flushMaxDelay: 200,
+  minReplayDuration: 0,
   slowClickTimeout: 3100,
   slowClickIgnoreSelectors: ['.ignore-class', '[ignore-attribute]'],
 });

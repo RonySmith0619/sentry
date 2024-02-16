@@ -12,6 +12,7 @@ import type {
 
 import {
   addBreadcrumb,
+  captureEvent,
   endSession,
   getCurrentScope,
   getIsolationScope,
@@ -24,7 +25,7 @@ import {
   startSession,
   withScope,
 } from '@sentry/core';
-import { captureEvent, getClient } from './api';
+import { getClient } from './api';
 import { callExtensionMethod } from './globals';
 
 /**

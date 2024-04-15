@@ -4,6 +4,7 @@ xhr_1.send();
 
 const xhr_2 = new XMLHttpRequest();
 xhr_2.open('GET', 'http://example.com/1');
+xhr_2.setRequestHeader('X-Test-Header', 'existing-header');
 xhr_2.send();
 
 const xhr_3 = new XMLHttpRequest();

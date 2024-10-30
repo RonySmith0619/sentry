@@ -1,5 +1,5 @@
 {
-  "name": "example-with-vitest",
+  "name": "solidstart-e2e-testapp",
   "version": "0.0.0",
   "scripts": {
     "clean": "pnpx rimraf node_modules pnpm-lock.yaml .vinxi .output",

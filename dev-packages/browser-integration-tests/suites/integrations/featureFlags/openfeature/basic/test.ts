@@ -22,14 +22,13 @@ sentryTest('Basic test with eviction, update, and no async tasks', async ({ getL
   const url = await getLocalTestUrl({ testDir: __dirname, skipDsnRouteHandler: true });
   await page.goto(url);
 
-  await page.waitForFunction(bufferSize => {
+  await page.evaluate(bufferSize => {
     const client = (window as any).initialize();
     for (let i = 1; i <= bufferSize; i++) {
       client.getBooleanValue(`feat${i}`, false);
     }
     client.getBooleanValue(`feat${bufferSize + 1}`, true); // eviction
     client.getBooleanValue('feat3', true); // update
-    return true;
   }, FLAG_BUFFER_SIZE);
 
   const reqPromise = waitForErrorRequest(page);

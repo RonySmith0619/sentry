@@ -7056,6 +7056,13 @@
   resolved "https://registry.yarnpkg.com/@sentry/cli-linux-x64/-/cli-linux-x64-2.56.0.tgz#3dd4ef83c2d710c3e6f5d078d05391fda2ce23ee"
   integrity sha512-INOO2OQ90Y3UzYgHRdrHdKC/0es3YSHLv0iNNgQwllL0YZihSVNYSSrZqcPq8oSDllEy9Vt9oOm/7qEnUP2Kfw==
 
+"@sentry/cli-sqlite-wasm@0.8.59":
+  version "0.8.59"
+  resolved "https://registry.yarnpkg.com/@sentry/cli-sqlite-wasm/-/cli-sqlite-wasm-0.8.59.tgz#724b21ffa3a83bc1c7540a82c97d8380b30654d4"
+  integrity sha512-HIRpw5de8VcIpySK4nhkYCQgyGG6uT4LFaSLjExffzNS9Zpm8HJMQj7wzrgku6Y4J2fWFxGJeEE1TmLWpxWXiw==
+  dependencies:
+    node-sqlite3-wasm "0.8.59"
+
 "@sentry/cli-win32-arm64@2.56.0":
   version "2.56.0"
   resolved "https://registry.yarnpkg.com/@sentry/cli-win32-arm64/-/cli-win32-arm64-2.56.0.tgz#2113bcac721970ca4dbd04a6dab37dfb0ec147d2"
@@ -7071,7 +7078,7 @@
   resolved "https://registry.yarnpkg.com/@sentry/cli-win32-x64/-/cli-win32-x64-2.56.0.tgz#1acc7ca166ed531075a31b2bc1700294747da6b8"
   integrity sha512-UV0pXNls+/ViAU/3XsHLLNEHCsRYaGEwJdY3HyGIufSlglxrX6BVApkV9ziGi4WAxcJWLjQdfcEs6V5B+wBy0A==
 
-"@sentry/cli@^2.51.0", "@sentry/cli@^2.56.0":
+"@sentry/cli@^2.51.0":
   version "2.56.0"
   resolved "https://registry.yarnpkg.com/@sentry/cli/-/cli-2.56.0.tgz#13dc043c78687b47285cc45db5bcfb65bbdb6dd9"
   integrity sha512-br6+1nTPUV5EG1oaxLzxv31kREFKr49Y1+3jutfMUz9Nl8VyVP7o9YwakB/YWl+0Vi0NXg5vq7qsd/OOuV5j8w==
@@ -7090,6 +7097,13 @@
     "@sentry/cli-win32-arm64" "2.56.0"
     "@sentry/cli-win32-i686" "2.56.0"
     "@sentry/cli-win32-x64" "2.56.0"
+
+"@sentry/cli@^4.9.0":
+  version "4.9.0"
+  resolved "https://registry.yarnpkg.com/@sentry/cli/-/cli-4.9.0.tgz#c226a00c4802311eb58e9541d2fb275f43b7abf9"
+  integrity sha512-MSSV7nyi+/Nl6oE6ZVMidqoDGmN0Zvi+wsNs+n9vimboSQciAzjoIWx6BehoMdOlqBXV0H1WCBwZJaCQxo57RQ==
+  optionalDependencies:
+    "@sentry/cli-sqlite-wasm" "0.8.59"
 
 "@sentry/rollup-plugin@^4.3.0":
   version "4.3.0"
@@ -23155,6 +23169,11 @@ node-source-walk@^7.0.1:
   dependencies:
     "@babel/parser" "^7.26.7"
 
+node-sqlite3-wasm@0.8.59:
+  version "0.8.59"
+  resolved "https://registry.yarnpkg.com/node-sqlite3-wasm/-/node-sqlite3-wasm-0.8.59.tgz#05f88ac38c90315cfb45b6971b55d1333bac7b14"
+  integrity sha512-BsVATSCxLzgpdj6Ey6bZ72MzhkXTCPmb9aVCqyptiwRojo/hzCCoXILoU0SiU7av+iiSyLCTLsCrV96yNUf2/w==
+
 node-watch@0.7.3:
   version "0.7.3"
   resolved "https://registry.yarnpkg.com/node-watch/-/node-watch-0.7.3.tgz#6d4db88e39c8d09d3ea61d6568d80e5975abc7ab"
@@ -28725,6 +28744,7 @@ stylus@0.59.0, stylus@^0.59.0:
 
 sucrase@^3.27.0, sucrase@^3.35.0, sucrase@getsentry/sucrase#es2020-polyfills:
   version "3.36.0"
+  uid fd682f6129e507c00bb4e6319cc5d6b767e36061
   resolved "https://codeload.github.com/getsentry/sucrase/tar.gz/fd682f6129e507c00bb4e6319cc5d6b767e36061"
   dependencies:
     "@jridgewell/gen-mapping" "^0.3.2"
